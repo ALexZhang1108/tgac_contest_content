@@ -1,0 +1,259 @@
+
+
+==== Page 1 ====
+二、二、4、
+1、
+2、
+归腾讯所有，参赛者不得擅自泄露、对外发布或者进行非本次大赛目的的使用。一一、、比比赛赛流流程程
+1、下载赛题资料，包括：数据库表结构与数据、包含15条正确SQL的goldensql文件、以及86
+道比赛题目；
+2、在本地或云端搭建StarRocks，完成数据环境准备；
+3、基于goldensql选择和调试方案，确定最终执行方案；
+对86道题目逐一执行并提交结果，系统将自动评分并在排行榜中展示成绩，同时通过邮件
+反馈每条SQL的执行正确情况。
+环境和技术栈限说明：
+数据库限定使用StarRocks
+后端代码限定使用Python
+3、如果方案需要使用类dify的AI工作流平台，限定使用腾讯云智能体开发平台
+下下载载文文件件说说明明
+注：本次赛题均为构造需求和数据，与游戏真实情况无关。赛题所有权、知识产权及其他权益
+
+
+
+==== Page 2 ====
+1、1、
+2、2、
+3、3、三、三、
+●
+●
+●export-din-sql.zip导入自己的空间查看实现细节。
+如果自行开发脚本，限定技术栈使用python，需要提交可被复现的源码，作为同分情况下
+方案对比依据。
+AAggeenntt
+Datus 推荐使用 或其他专注在数据领域的开源agent框架。
+如果选择该方向，限定技术栈使用python，需要提交可被复现的源码。
+微微调调
+微调的核心思想是增强模型（尤其是小模型）在Text2SQL上的能力，从而让其达到甚至超越1、code文件夹中sql_exe.py包含 数据插入 与 sql执行 功能
+一些大参数规模模型。
+可以基于开源小模型先进行全参数微调， 再进行强化学习训练。
+微调部分，可尝试预训练 以及 后训练SFT两种方式，主流的训练框架有：
+GitHub - hiyouga/LLaMA-Factory: Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2、data文件夹中包含本次大赛的题目（final_dataset.json）、数据信息（insert_sql.json 和 
+schema.json）以及公共知识（common_knowledge.md），作为游戏领域知识信息补充。
+3、sql_file文件中包含了批量建表和删表语句，方便快速构建数据环境
+4、upload_example.zip中包含了本次大赛规定的赛题提交样式
+使使用用流流程程：：
+方方案案和和bbaasseelliinnee
+业内Text2SQL领域分为3个方向：workflow、agent、微调，大家可以选择合适自己的方向，
+同时也鼓励同学们探索出更多有意思、有效果的新方向。
+WWoorrkkFFllooww
+腾讯云智能体开发平台 如果需要使用AI工作流平台，仅可以使用 （登陆方式见附录）。我
+PPaassss@@11 DIN-SQL 们在默认空间搭建了 作为baseline， 准确率 15/101。可以将赛题文件中
+
+
+
+==== Page 3 ====
+四、四、●
+●
+22、、详详细细说说明明
+22..11、、wwoorrkkffllooww  &&  AAggeenntt
+wwoorrkkffllooww: 如果是个人开发的workflow，请提交完整版代码，以及python环境构建指引;如果是使
+用腾讯云ADP平台开发的workflow，可被作为最终提交代码版本。
+AAggeenntt: 要求提交完整版代码以及python环境构建指引2024)
+GitHub - NVIDIA/Megatron-LM: Ongoing research training transformer models at scale
+强化学习部分，可以尝试PPO GRPO DAPO 等算法，主流训练框架有：
+GitHub - huggingface/open-r1: Fully open reproduction of DeepSeek-R1
+GitHub - volcengine/verl: verl: Volcano Engine Reinforcement Learning for LLMs
+训练数据部分，业界的一些公开SQL数据集有Spider，Bird等
+提提交交事事项项
+11、、提提交交内内容容
+upload_example.zip解压后目录结构：
+dataset_exe_result.json为sql执行结果，评分接口将检测该文件名的文件作为评分文件，请同
+11、、 ；；22、、zziipp文文件件解解压压后后保保障障有有且且仅仅有有11个个 提提交交zziipp文文件件 ddaattaasseett__eexxee__rreessuulltt..jjssoonn 学们：
+否则将无法正确判分。
+将将跑跑出出的的ddaattaasseett__eexxee__rreessuulltt..jjssoonn、、源源码码、、方方案案介介绍绍和和代代 code文件夹存放可复现源码。请大家
+码码使使用用说说明明，，按按  队队伍伍名名称称..zziipp  压压缩缩后后提提交交。。
+1
+2
+31
+2
+3
+4
+5
+code（个人workflow or ADP空间名称-应用名-工作流名）
+dataset_exe_result.json
+文档（方案、python环境构建）└── upload_example/
+    ├── code/
+    ├── dataset_exe_result.json
+    └── 方案介绍.pdf
+    └── 代码使用说明.pdf
+
+
+==== Page 4 ====
+现现审审核核，，此此过过程程持持续续至至前前十十名名队队伍伍均均被被确确认认无无作作弊弊且且排排名名有有效效为为止止。。
+如果提交内容代码信息不全或者无法上传，我们会在比赛时间结束后通过邮件的方式为前10的
+队伍提供最终版本文件上传地址以及方式，请各位届时留意具体信息。
+附附录录
+数数据据库库安安装装部部署署教教程程
+该教程方便大家部署自己的数据环境，仅供参考。22..22  微微调调
+11、、SSttaarrRRoocckkss数数据据库库环环境境搭搭建建
+硬硬件件设设备备
+本次环境搭建使用腾讯云标准型SA9 4核8GB的CVM（Cloud Virtual Machine），该机器内置
+docker以及mysql微微调调代代码码方方案案微微调调实实验验细细节节 采用该方案的同学需提交 、 与
+注注意意：：请请各各位位同同学学重重视视文文档档书书写写，，尽尽可可能能提提供供足足够够的的信信息息使使得得可可以以成成功功复复现现方方案案！！
+五五、、评评分分准准则则
+22002255..1122..1166 最最终终排排名名将将截截取取比比赛赛结结束束时时实实际际排排名名前前1100的的队队伍伍（（如如果果出出现现同同分分 本赛道将于 结束，
+往往下下顺顺延延，，截截取取1100个个不不同同分分数数））。同时对其方案进行复现，如复现后发现无作弊情况则按照顺
+如如果果出出现现同同分分的的情情况况，，则则由由专专家家基基于于  方方案案创创新新性性  以以及及  方方案案实实用用性性  对对同同分分方方案案进进行行评评 序颁奖，
+审审，，确确定定最最终终排排序序。。
+最最终终分分数数计计算算方方式式如如下下
+注注意意：：若若复复现现中中发发现现某某队队伍伍作作弊弊，，则则取取消消其其成成绩绩，，并并由由下下一一名名队队伍伍递递补补。。递递补补队队伍伍也也需需接接受受复复1
+2
+3
+1
+2
+3
+4code
+dataset_exe_result.json
+文档（方案、微调实验结果以及python环境构建指引）
+最终分数 = result正确分数
+# 同分情况
+最终分数 = result正确分数 + 专家评分
+
+
+==== Page 5 ====
+注意事项1：在拉取镜像的时候容易出现如下报错 “**docker pull 命令报错 “Get 
+https://registry-1.docker.io/v2/ " ": xxxxx (Client.Timeout exceeded while awaiting headers)” 则
+云服务器 腾讯云软件源加速软件包下载安装和更新_腾讯云 说明是网络问题”此时建议参考  更
+换源。
+注注意意事事项项22：：关关于于镜镜像像拉拉取取的的版版本本，，本本次次大大赛赛的的试试题题构构建建的的ssttaarrrroocckkss版版本本为为ssttaarrrroocckkss  22..55..1122作作
+为为测测试试环环境境。。对对于于不不同同的的lliinnuuxx操操作作系系统统应应该该都都可可以以拉拉取取ssttaarrrroocckkss//aalllliinn11--uubbuunnttuu::22..55..1122这这个个版版本本
+的的镜镜像像进进行行安安装装，，上上述述机机器器的的ooss为为cceennttooss88，，但但是是实实际际测测试试发发现现在在上上述述机机器器上上安安装装
+ssttaarrrroocckkss//aalllliinn11--uubbuunnttuu::22..55..1122没没有有问问题题。。
+22、、建建库库与与建建表表
+建建库库
+在插入数据前，需要链接starrock数据库并且建库，使用如下命令进行建库注注意意：：由由于于ssttaarrrroocckkss  22..55..1122的的文文档档已已经经被被官官方方下下架架，，建建议议参参考考ssttaarrrroocckkss  33..11的的文文档档，，不不限限制制版版
+本本。。
+镜镜像像部部署署
+在完成了docker安装以及mysql安装后，可以使用docker安装starrocks数据库1
+2
+3
+4
+5
+6
+7
+8
+1
+2
+3
+4
+1
+2
+3# 设备os信息
+NAME="TencentOS Server"
+VERSION="3.2 (Final)"
+ID="tencentos"
+ID_LIKE="rhel fedora centos"
+CENTOS_MANTISBT_PROJECT="CentOS-8"
+CENTOS_MANTISBT_PROJECT_VERSION="8"
+NAME_ORIG="CentOS Linux"
+# 文档
+腾讯云官网：<https://cloud.tencent.com/?Is=sdk-topnav>
+腾讯云docker文档：<https://cloud.tencent.com/document/product/1207/45596>
+starrocks官方文档：<https://docs.starrocks.io/zh/docs/3.1/quick_start/deploy_with_docker/>
+sudo systemctl start docker # 启动docker
+docker ps # 查看docker服务是否启动
+docker pull starrocks/allin1-ubuntu:2.5.12 # 拉取starrocks镜像
+
+
+==== Page 6 ====
+注注意意：：请请确确保保 ，，  多多次次插插入入可可能能会会导导致致后后续续执执行行结结果果出出现现偏偏差差，，从从而而影影响响 iinnsseerrtt过过程程只只执执行行一一次次
+判判分分结结果果，，如如果果出出现现多多次次插插入入的的情情况况，，可可使使用用ssqqll__ffiillee//ddrroopp__ttaabbllee..ssqqll删删除除表表以以及及表表数数据据，，然然后后
+重重新新按按照照上上述述过过程程重重新新建建表表并并插插入入数数据据
+ssqqll执执行行
+推荐使用code/sql_exe.py中的execute_sql_with_pymysql函数执行sql，该函数包含了本赛道
+针对结果的小数数值处理逻辑
+由于评分结果也是用该函数跑出的来的，所以使用execute_sql_with_pymysql可以最大程度确
+保所执行结果与评分规则保持一致
+注注意意：：如如果果不不使使用用上上述述代代码码进进行行rreessuulltt处处理理，，在在实实际际运运行行过过程程中中需需要要注注意意处处理理DDeecciimmaall数数据据类类
+型型，，将将DDeecciimmaall数数据据类类型型也也保保留留为为两两位位小小数数！！当使用show databases命令后，命令行出现所建的库即表示建库成功
+建建表表
+建库完毕后切换到具体的库，并且使用create_table.sql进行建表，具体的命令如下
+8844张张表表 上述执行代码并运行show tables;命令，应该可以看到全部的 信息
+33、、插插入入数数据据与与ssqqll执执行行
+插插入入数数据据
+推荐使用code/sql_exe.py中的insert_data_with_pymysql函数进行数据插入，从而确保与实验
+环境执行情况保持一致。由于code/sql_exe.py需要使用pymysql库进行数据库链接，请同学们
+搭建python环境，并使用代码前请先使用如下命令安装。
+1
+21
+2
+3
+1
+2
+3
+1
+针对假小数（即小数点后面只有0），将其转化为整型 eg: 3.0 -> 3
+针对真小数（即小数点后存在多位有效数），将其保留两位小数 eg: 3.3333 -> 3.33mysql -P9030 -h127.0.0.1 -uroot # 链接数据库，注意端口对称，需要与docker启动命令中端口一致
+CREATE DATABASE database_name; # 建库命令，其中database_name为建库的库名
+show databases; # 查看库
+use database_name; # 切换到具体的数据库
+source create_table.sql # 执行建表语句
+show tables; # 查看所建的表
+pip install pymysql 
+
+
+==== Page 7 ====
+1、1、
+2、2、
+3、3、●
+●
+●
+●
+默认空间选择din-sql查看baseline
+添添加加模模型型
+官方预计会在比赛中期提供免费deepseek-v3模型，前期大家可以使用自行购买的模型。
+进入自己队名对应的空间，添加第三方模型。腾腾讯讯云云智智能能体体开开发发平平台台（（AADDPP））操操作作说说明明
+账账号号登登陆陆腾腾讯讯云云平平台台
+登录 - 腾讯云 登陆地址：
+账号：邮箱前缀@100044597907 (比如赛事官网填写的邮箱信息是：zhyu@seu.edu.cn，
+那么账号名称填 zhyu@100044597907)
+初始密码：TGAC.data105
+初始登陆后自行设置密码并绑定手机号
+进进入入AADDPP平平台台
+控制台搜索ADP产品
+
+
+
+==== Page 8 ====
+4、4、
+工作流管理 - 批量导入，上传 export-din-sql.zipdeepseek-v3和r1添加示例：
+开开发发wwoorrkkffllooww
+新建应用：
+
+
+
+==== Page 9 ====
+配置数据库信息。注意有两个节点需要配置：获取表schema 和 SQL执行
+点击调试，输入final_dataset.json中某一条，点击“去调试”。在对话框输入任意内容。
+
+
+
+==== Page 10 ====
+如果希望一次性跑完goldensql，可以将final_dataset.json中的15条golden.json单独保存为
+txt，新建工作流配置“文件收集”节点，并且循环组件中调用din-sql得到返回结果
+
+
+
+==== Page 11 ====
+●
+虽然算法大赛无法像游戏那样提供即时反馈，但当你在深夜里忽然洞察解法，或默契地感受到
+出题者的设计意图，那种豁然开朗的清醒与快乐，正是独属于解题者的高峰体验。
+每个人生来都是“游戏的人”。在这个略显异化的时代，愿同学们始终保持游戏者的心态：不惧
+难关、享受过程，在每一次挑战中找回创造的初心。
+祝大家玩得愉快，赛得尽兴！腾讯云智能体开发平台 操作指南-文档中心-腾讯云 详细参考：
+注意：
+自行搭建的数据库建议放开所有ip，如果必须有安全规则限制，联系赛事方提供ip白名
+写写在在最最后后
+在这次比赛中，我们为赛题悄悄埋下了一些“隐藏关卡”。它们或许会暂时带来困惑，却恰恰是
+通往真正“hard fun”的钥匙。正如类魂游戏不回避一次次“战败”，却在最终突破难关时迸发出巨
+大的满足感——我们希望你在代码与数据的碰撞中，也能体会到这种由坚持而生的喜悦。
